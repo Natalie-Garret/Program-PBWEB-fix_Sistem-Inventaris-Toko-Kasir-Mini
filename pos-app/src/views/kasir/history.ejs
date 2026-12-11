@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<h3 class="mb-3">Riwayat Transaksi Saya <small class="text-muted fs-6">(50 terakhir)</small></h3>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>Invoice</th><th class="text-end">Item</th><th class="text-end">Total</th><th>Waktu</th><th></th></tr></thead>
+  <tbody>
+    <% transactions.forEach(function (t) { %>
+      <tr><td><%= t.invoice_no %></td><td class="text-end"><%= t.items %></td><td class="text-end"><%= formatRupiah(t.total) %></td>
+        <td><%= formatDate(t.created_at) %></td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/kasir/receipt/<%= t.id %>">Nota</a></td></tr>
+    <% }) %>
+    <% if (!transactions.length) { %><tr><td colspan="5" class="text-center text-muted">Belum ada transaksi.</td></tr><% } %>
+  </tbody>
+</table></div></div>
+<%- include('../partials/footer') %>

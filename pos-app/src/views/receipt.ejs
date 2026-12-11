@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<div class="receipt-wrap">
+  <div class="receipt card shadow-sm">
+    <div class="card-body">
+      <div class="text-center mb-2">
+        <strong>TOKO MINI POS</strong><br>
+        <small>Struk Penjualan</small>
+      </div>
+      <hr class="my-2">
+      <div class="small">
+        <div>No. Nota : <%= trx.invoice_no %></div>
+        <div>Tanggal  : <%= formatDate(trx.created_at) %></div>
+        <div>Kasir    : <%= trx.cashier_name %></div>
+      </div>
+      <hr class="my-2">
+      <table class="table table-sm table-borderless mb-0 small">
+        <% details.forEach(function (d) { %>
+          <tr><td colspan="2"><%= d.product_name %></td></tr>
+          <tr><td><%= d.qty %> × <%= formatRupiah(d.price) %></td><td class="text-end"><%= formatRupiah(d.subtotal) %></td></tr>
+        <% }) %>
+      </table>
+      <hr class="my-2">
+      <div class="d-flex justify-content-between"><strong>TOTAL</strong><strong><%= formatRupiah(trx.total) %></strong></div>
+      <div class="d-flex justify-content-between small"><span>Bayar</span><span><%= formatRupiah(trx.paid) %></span></div>
+      <div class="d-flex justify-content-between small"><span>Kembali</span><span><%= formatRupiah(trx.change_amount) %></span></div>
+      <hr class="my-2">
+      <div class="text-center small">Terima kasih atas kunjungan Anda</div>
+    </div>
+  </div>
+  <div class="text-center mt-3 no-print">
+    <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Nota</button>
+    <a href="<%= backUrl %>" class="btn btn-outline-secondary">Kembali</a>
+  </div>
+</div>
+<%- include('partials/footer') %>

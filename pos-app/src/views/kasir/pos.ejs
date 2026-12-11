@@ -1,0 +1,79 @@
+<%- include('../partials/header') %>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <h4>Daftar Produk</h4>
+    <form method="get" class="row g-2 mb-3" novalidate>
+      <div class="col-md-5"><input type="text" name="q" class="form-control" placeholder="Cari nama / SKU" value="<%= filters.q || '' %>"></div>
+      <div class="col-md-4">
+        <select name="categoryId" class="form-select">
+          <option value="">Semua kategori</option>
+          <% categories.forEach(function (c) { %>
+            <option value="<%= c.id %>" <%= Number(filters.categoryId) === c.id ? 'selected' : '' %>><%= c.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-3"><button class="btn btn-secondary">Cari</button> <a href="/kasir" class="btn btn-link">Reset</a></div>
+    </form>
+    <div class="card"><div class="table-responsive"><table class="table table-sm table-hover mb-0 align-middle">
+      <thead><tr><th>Produk</th><th class="text-end">Harga</th><th class="text-end">Stok</th><th style="width:150px"></th></tr></thead>
+      <tbody>
+        <% products.forEach(function (p) { %>
+          <tr>
+            <td><%= p.name %><br><small class="text-muted"><%= p.sku %> · <%= p.category_name || 'Tanpa kategori' %></small></td>
+            <td class="text-end"><%= formatRupiah(p.price) %></td>
+            <td class="text-end"><%= p.stock %></td>
+            <td>
+              <% if (p.stock > 0) { %>
+              <form method="post" action="/kasir/cart/add" class="d-flex gap-1" novalidate>
+                <input type="hidden" name="productId" value="<%= p.id %>">
+                <input type="text" inputmode="numeric" name="qty" value="1" class="form-control form-control-sm" style="width:55px">
+                <button class="btn btn-sm btn-primary">Tambah</button>
+              </form>
+              <% } else { %><span class="badge bg-secondary">Habis</span><% } %>
+            </td>
+          </tr>
+        <% }) %>
+        <% if (!products.length) { %><tr><td colspan="4" class="text-center text-muted">Produk tidak ditemukan.</td></tr><% } %>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="col-lg-5">
+    <h4>Keranjang</h4>
+    <div class="card">
+      <div class="table-responsive"><table class="table table-sm mb-0 align-middle">
+        <thead><tr><th>Item</th><th style="width:110px">Qty</th><th class="text-end">Subtotal</th><th></th></tr></thead>
+        <tbody>
+          <% cart.items.forEach(function (i) { %>
+            <tr>
+              <td><%= i.name %><br><small class="text-muted"><%= formatRupiah(i.price) %></small></td>
+              <td>
+                <form method="post" action="/kasir/cart/<%= i.id %>/update" class="d-flex gap-1" novalidate>
+                  <input type="text" inputmode="numeric" name="qty" value="<%= i.qty %>" class="form-control form-control-sm" style="width:50px">
+                  <button class="btn btn-sm btn-outline-secondary" title="Ubah jumlah">✓</button>
+                </form>
+              </td>
+              <td class="text-end"><%= formatRupiah(i.subtotal) %></td>
+              <td><form method="post" action="/kasir/cart/<%= i.id %>/remove"><button class="btn btn-sm btn-outline-danger" title="Hapus">×</button></form></td>
+            </tr>
+          <% }) %>
+          <% if (!cart.items.length) { %><tr><td colspan="4" class="text-center text-muted py-3">Keranjang kosong.</td></tr><% } %>
+        </tbody>
+      </table></div>
+      <div class="card-footer">
+        <div class="d-flex justify-content-between fs-5 mb-2"><strong>Total</strong><strong><%= formatRupiah(cart.total) %></strong></div>
+        <form method="post" action="/kasir/checkout" novalidate>
+          <div class="input-group mb-2">
+            <span class="input-group-text">Bayar Rp</span>
+            <input type="text" inputmode="numeric" name="paid" class="form-control" placeholder="0" value="<%= old.paid || '' %>">
+          </div>
+          <button class="btn btn-success w-100" <%= cart.items.length ? '' : 'disabled' %>>Checkout & Cetak Nota</button>
+        </form>
+        <% if (cart.items.length) { %>
+          <form method="post" action="/kasir/cart/clear" class="mt-2"><button class="btn btn-sm btn-link text-danger p-0">Kosongkan keranjang</button></form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

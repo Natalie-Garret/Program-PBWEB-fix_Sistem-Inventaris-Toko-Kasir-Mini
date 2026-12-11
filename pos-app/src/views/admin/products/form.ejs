@@ -1,0 +1,30 @@
+<%- include('../../partials/header') %>
+<div class="row"><div class="col-md-7">
+  <h3 class="mb-3"><%= title %></h3>
+  <form method="post" action="<%= action %>" novalidate class="card card-body">
+    <div class="row">
+      <div class="col-md-4 mb-3"><label class="form-label">SKU</label>
+        <input type="text" name="sku" class="form-control" value="<%= product.sku %>"></div>
+      <div class="col-md-8 mb-3"><label class="form-label">Nama Produk</label>
+        <input type="text" name="name" class="form-control" value="<%= product.name %>"></div>
+    </div>
+    <div class="mb-3"><label class="form-label">Kategori</label>
+      <select name="categoryId" class="form-select">
+        <option value="">— Tanpa kategori —</option>
+        <% categories.forEach(function (c) { %>
+          <option value="<%= c.id %>" <%= String(product.categoryId) === String(c.id) ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select></div>
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label">Harga (Rp)</label>
+        <input type="text" inputmode="numeric" name="price" class="form-control" value="<%= product.price %>"></div>
+      <div class="col-md-6 mb-3"><label class="form-label">Stok</label>
+        <input type="text" inputmode="numeric" name="stock" class="form-control" value="<%= product.stock %>"></div>
+    </div>
+    <div>
+      <button class="btn btn-primary">Simpan</button>
+      <a href="/admin/products" class="btn btn-link">Batal</a>
+    </div>
+  </form>
+</div></div>
+<%- include('../../partials/footer') %>

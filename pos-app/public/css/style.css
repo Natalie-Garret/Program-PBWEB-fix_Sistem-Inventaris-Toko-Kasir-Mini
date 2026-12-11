@@ -1,0 +1,8 @@
+.receipt-wrap { max-width: 340px; margin: 0 auto; }
+.receipt { font-family: "Courier New", monospace; }
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  main.container { padding: 0 !important; }
+  .receipt { border: 0 !important; box-shadow: none !important; }
+}

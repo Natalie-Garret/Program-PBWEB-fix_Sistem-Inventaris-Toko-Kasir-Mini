@@ -1,0 +1,21 @@
+{
+  "name": "toko-mini-pos",
+  "version": "1.0.0",
+  "description": "Sistem Inventaris Toko & Kasir Mini (Point of Sales) - Proyek Akhir Pemrograman Web & Manajemen Basis Data",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "migrate": "node migrate.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "joi": "^17.13.3",
+    "mysql2": "^3.11.0"
+  }
+}

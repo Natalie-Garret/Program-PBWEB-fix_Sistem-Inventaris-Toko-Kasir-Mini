@@ -1,0 +1,23 @@
+<%- include('../../partials/header') %>
+<div class="d-flex justify-content-between mb-3">
+  <h3>Kategori Produk</h3>
+  <a href="/admin/categories/new" class="btn btn-primary">+ Tambah Kategori</a>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>#</th><th>Nama</th><th>Jumlah Produk</th><th class="text-end">Aksi</th></tr></thead>
+  <tbody>
+    <% categories.forEach(function (c, i) { %>
+      <tr>
+        <td><%= i + 1 %></td><td><%= c.name %></td><td><%= c.product_count %></td>
+        <td class="text-end">
+          <a href="/admin/categories/<%= c.id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+          <form method="post" action="/admin/categories/<%= c.id %>/delete" class="d-inline" onsubmit="return confirm('Hapus kategori ini? Produk terkait akan menjadi tanpa kategori.')">
+            <button class="btn btn-sm btn-danger">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    <% if (!categories.length) { %><tr><td colspan="4" class="text-center text-muted">Belum ada kategori.</td></tr><% } %>
+  </tbody>
+</table></div></div>
+<%- include('../../partials/footer') %>

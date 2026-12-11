@@ -1,0 +1,38 @@
+<%- include('../../partials/header') %>
+<div class="d-flex justify-content-between mb-3">
+  <h3>Stok Produk</h3>
+  <a href="/admin/products/new" class="btn btn-primary">+ Tambah Produk</a>
+</div>
+<form method="get" class="row g-2 mb-3" novalidate>
+  <div class="col-md-5"><input type="text" name="q" class="form-control" placeholder="Cari nama / SKU" value="<%= filters.q || '' %>"></div>
+  <div class="col-md-4">
+    <select name="categoryId" class="form-select">
+      <option value="">Semua kategori</option>
+      <% categories.forEach(function (c) { %>
+        <option value="<%= c.id %>" <%= Number(filters.categoryId) === c.id ? 'selected' : '' %>><%= c.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-3"><button class="btn btn-secondary">Filter</button> <a href="/admin/products" class="btn btn-link">Reset</a></div>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>SKU</th><th>Nama</th><th>Kategori</th><th class="text-end">Harga</th><th class="text-end">Stok</th><th class="text-end">Aksi</th></tr></thead>
+  <tbody>
+    <% products.forEach(function (p) { %>
+      <tr>
+        <td><code><%= p.sku %></code></td><td><%= p.name %></td>
+        <td><%= p.category_name || '—' %></td>
+        <td class="text-end"><%= formatRupiah(p.price) %></td>
+        <td class="text-end"><span class="badge <%= p.stock <= 5 ? 'bg-danger' : 'bg-success' %>"><%= p.stock %></span></td>
+        <td class="text-end">
+          <a href="/admin/products/<%= p.id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+          <form method="post" action="/admin/products/<%= p.id %>/delete" class="d-inline" onsubmit="return confirm('Hapus produk ini? Riwayat transaksi tetap tersimpan.')">
+            <button class="btn btn-sm btn-danger">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    <% if (!products.length) { %><tr><td colspan="6" class="text-center text-muted">Tidak ada produk.</td></tr><% } %>
+  </tbody>
+</table></div></div>
+<%- include('../../partials/footer') %>
